@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: agent-search
+
+  # DashScope AI 模型配置
+  ai:
+    dashscope:
+      api-key: ${AI_DASHSCOPE_API_KEY:sk-your-api-key-here}
+      chat:
+        options:
+          model: qwen3-max
+          temperature: 0.7
+
+  # H2 数据库配置（聊天记忆持久化）
+  datasource:
+    url: jdbc:h2:file:./data/agent-search
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+logging:
+  level:
+    org.springframework.ai: DEBUG
+    com.alibaba.cloud.ai: DEBUG
